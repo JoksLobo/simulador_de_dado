@@ -1,0 +1,203 @@
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: rgb(16, 54, 16);
+  padding: 50px;
+  font-family: "Roboto", sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 800px;
+  width: 100%;
+  padding: 20px;
+  margin: auto 0;
+  background: rgb(25, 99, 25);
+  border-radius: 10px;
+  box-shadow: 9px 17px 6px 0px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  text-transform: uppercase;
+  font-family: "Knewave", cursive;
+}
+
+.dice {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateY(0deg);
+  transition: transform 1s;
+  margin-bottom: 25px;
+}
+
+.face {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgb(255, 255, 255);
+  border: 2px solid black;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* Posições dos pontos */
+.center {
+  top: 40px;
+  left: 40px;
+}
+.top-left {
+  top: 10px;
+  left: 10px;
+}
+.top-right {
+  top: 10px;
+  right: 10px;
+}
+.bottom-left {
+  bottom: 10px;
+  left: 10px;
+}
+.bottom-right {
+  bottom: 10px;
+  right: 10px;
+}
+.middle-left {
+  top: 40px;
+  left: 10px;
+}
+.middle-right {
+  top: 40px;
+  right: 10px;
+}
+
+/* Faces em 3D */
+.one {
+  transform: rotateY(0deg) translateZ(50px);
+}
+.two {
+  transform: rotateY(180deg) translateZ(50px);
+}
+.three {
+  transform: rotateY(90deg) translateZ(50px);
+}
+.four {
+  transform: rotateY(-90deg) translateZ(50px);
+}
+.five {
+  transform: rotateX(90deg) translateZ(50px);
+}
+.six {
+  transform: rotateX(-90deg) translateZ(50px);
+}
+
+.cores {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.vermelho,
+.amarelo,
+.verde,
+.azul,
+.branco {
+  width: 50px;
+  height: 50px;
+  border: 1px solid black;
+  cursor: pointer;
+}
+
+.vermelho {
+  background-color: red;
+
+  &:hover {
+    background-color: darkred;
+  }
+}
+.amarelo {
+  background-color: yellow;
+  &:hover {
+    background-color: darkgoldenrod;
+  }
+}
+.verde {
+  background-color: green;
+  &:hover {
+    background-color: darkgreen;
+  }
+}
+.azul {
+  background-color: rgb(74, 74, 236);
+  &:hover {
+    background-color: rgb(44, 44, 211);
+  }
+}
+.branco {
+  background-color: white;
+  &:hover {
+    background-color: lightgray;
+  }
+}
+
+button {
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.5s ease;
+
+  &:hover {
+    background-color: rgb(196, 201, 196);
+    transform: translateY(1px);
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .vermelho,
+  .amarelo,
+  .verde,
+  .azul,
+  .branco {
+    width: 35px;
+    height: 35px;
+  }
+}
